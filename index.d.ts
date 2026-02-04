@@ -31,4 +31,15 @@ declare const devTools: {
 	readonly orientation?: Orientation;
 };
 
+export function evaluateDevtools(input: {
+	outerWidth: number;
+	innerWidth: number;
+	outerHeight: number;
+	innerHeight: number;
+	firebug?: boolean;
+}): {
+	isOpen: boolean;
+	orientation?: Orientation;
+};
+
 export default devTools;

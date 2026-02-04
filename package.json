@@ -18,7 +18,7 @@
 		"node": "^12.20.0 || ^14.13.1 || >=16.0.0"
 	},
 	"scripts": {
-		"test": "xo && tsd"
+		"test": "xo && node --test && tsd"
 	},
 	"files": [
 		"index.js",
@@ -43,6 +43,16 @@
 	"xo": {
 		"envs": [
 			"browser"
+		],
+		"overrides": [
+			{
+				"files": [
+					"index.test.js"
+				],
+				"envs": [
+					"node"
+				]
+			}
 		]
 	}
 }
