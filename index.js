@@ -10,7 +10,13 @@ const devtools = {
 	orientation: undefined,
 };
 
-const threshold = 170;
+// Dynamic threshold based on screen size
+const getThreshold = () => {
+	const minThreshold = 160;
+	const percentThreshold = Math.min(globalThis.screen.width, globalThis.screen.height) * 0.1;
+	return Math.max(minThreshold, percentThreshold);
+};
+const threshold = getThreshold();
 
 const emitEvent = (isOpen, orientation) => {
 	globalThis.dispatchEvent(new globalThis.CustomEvent('devtoolschange', {
